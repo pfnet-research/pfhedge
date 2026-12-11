@@ -327,21 +327,21 @@
         </div>
         <article role="main">
           <h1>Source code for pfhedge.instruments.derivative.variance_swap</h1><div class="highlight"><pre>
-<span></span><span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Optional</span>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
 
-<span class="kn">import</span> <span class="nn">torch</span>
-<span class="kn">from</span> <span class="nn">torch</span> <span class="kn">import</span> <span class="n">Tensor</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tensor</span>
 
-<span class="kn">from</span> <span class="nn">pfhedge._utils.doc</span> <span class="kn">import</span> <span class="n">_set_attr_and_docstring</span>
-<span class="kn">from</span> <span class="nn">pfhedge._utils.doc</span> <span class="kn">import</span> <span class="n">_set_docstring</span>
-<span class="kn">from</span> <span class="nn">pfhedge._utils.str</span> <span class="kn">import</span> <span class="n">_format_float</span>
-<span class="kn">from</span> <span class="nn">pfhedge.nn.functional</span> <span class="kn">import</span> <span class="n">realized_variance</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pfhedge._utils.doc</span><span class="w"> </span><span class="kn">import</span> <span class="n">_set_attr_and_docstring</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pfhedge._utils.doc</span><span class="w"> </span><span class="kn">import</span> <span class="n">_set_docstring</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pfhedge._utils.str</span><span class="w"> </span><span class="kn">import</span> <span class="n">_format_float</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pfhedge.nn.functional</span><span class="w"> </span><span class="kn">import</span> <span class="n">realized_variance</span>
 
-<span class="kn">from</span> <span class="nn">..primary.base</span> <span class="kn">import</span> <span class="n">BasePrimary</span>
-<span class="kn">from</span> <span class="nn">.base</span> <span class="kn">import</span> <span class="n">BaseDerivative</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..primary.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">BasePrimary</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseDerivative</span>
 
 
-<div class="viewcode-block" id="VarianceSwap"><a class="viewcode-back" href="../../../../generated/pfhedge.instruments.VarianceSwap.html#pfhedge.instruments.VarianceSwap">[docs]</a><span class="k">class</span> <span class="nc">VarianceSwap</span><span class="p">(</span><span class="n">BaseDerivative</span><span class="p">):</span>
+<div class="viewcode-block" id="VarianceSwap"><a class="viewcode-back" href="../../../../generated/pfhedge.instruments.VarianceSwap.html#pfhedge.instruments.VarianceSwap">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">VarianceSwap</span><span class="p">(</span><span class="n">BaseDerivative</span><span class="p">):</span>
 <span class="w">    </span><span class="sa">r</span><span class="sd">"""Variance swap.</span>
 
 <span class="sd">    The payoff of a variance swap is given by</span>
@@ -388,7 +388,7 @@
 <span class="sd">        tensor([-0.0286, -0.0271])</span>
 <span class="sd">    """</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">underlier</span><span class="p">:</span> <span class="n">BasePrimary</span><span class="p">,</span>
         <span class="n">strike</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.04</span><span class="p">,</span>
@@ -409,7 +409,7 @@
                 <span class="s2">"Specify them in the constructor of the underlier instead."</span>
             <span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">extra_repr</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">extra_repr</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">return</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
             <span class="p">(</span>
                 <span class="s2">"strike="</span> <span class="o">+</span> <span class="n">_format_float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">strike</span><span class="p">),</span>
@@ -417,7 +417,7 @@
             <span class="p">)</span>
         <span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">payoff_fn</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">payoff_fn</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">realized_variance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ul</span><span class="p">()</span><span class="o">.</span><span class="n">spot</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ul</span><span class="p">()</span><span class="o">.</span><span class="n">dt</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">strike</span></div>
 
 

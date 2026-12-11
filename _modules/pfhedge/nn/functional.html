@@ -327,26 +327,26 @@
         </div>
         <article role="main">
           <h1>Source code for pfhedge.nn.functional</h1><div class="highlight"><pre>
-<span></span><span class="kn">import</span> <span class="nn">math</span>
-<span class="kn">from</span> <span class="nn">math</span> <span class="kn">import</span> <span class="n">ceil</span>
-<span class="kn">from</span> <span class="nn">math</span> <span class="kn">import</span> <span class="n">pi</span> <span class="k">as</span> <span class="n">kPI</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">List</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Optional</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Tuple</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Union</span>
+<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">ceil</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">pi</span> <span class="k">as</span> <span class="n">kPI</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Union</span>
 
-<span class="kn">import</span> <span class="nn">torch</span>
-<span class="kn">import</span> <span class="nn">torch.nn.functional</span> <span class="k">as</span> <span class="nn">fn</span>
-<span class="kn">from</span> <span class="nn">torch</span> <span class="kn">import</span> <span class="n">Tensor</span>
-<span class="kn">from</span> <span class="nn">torch.distributions.normal</span> <span class="kn">import</span> <span class="n">Normal</span>
-<span class="kn">from</span> <span class="nn">torch.distributions.utils</span> <span class="kn">import</span> <span class="n">broadcast_all</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn.functional</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tensor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch.distributions.normal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Normal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch.distributions.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">broadcast_all</span>
 
-<span class="kn">from</span> <span class="nn">pfhedge</span> <span class="kn">import</span> <span class="n">autogreek</span>
-<span class="kn">from</span> <span class="nn">pfhedge._utils.bisect</span> <span class="kn">import</span> <span class="n">bisect</span>
-<span class="kn">from</span> <span class="nn">pfhedge._utils.typing</span> <span class="kn">import</span> <span class="n">TensorOrScalar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pfhedge</span><span class="w"> </span><span class="kn">import</span> <span class="n">autogreek</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pfhedge._utils.bisect</span><span class="w"> </span><span class="kn">import</span> <span class="n">bisect</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pfhedge._utils.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TensorOrScalar</span>
 
 
-<div class="viewcode-block" id="european_payoff"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.european_payoff.html#pfhedge.nn.functional.european_payoff">[docs]</a><span class="k">def</span> <span class="nf">european_payoff</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">call</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">strike</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
+<div class="viewcode-block" id="european_payoff"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.european_payoff.html#pfhedge.nn.functional.european_payoff">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">european_payoff</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">call</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">strike</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Returns the payoff of a European option.</span>
 
 <span class="sd">    .. seealso::</span>
@@ -372,7 +372,7 @@
         <span class="k">return</span> <span class="n">fn</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="n">strike</span> <span class="o">-</span> <span class="nb">input</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">])</span></div>
 
 
-<div class="viewcode-block" id="lookback_payoff"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.lookback_payoff.html#pfhedge.nn.functional.lookback_payoff">[docs]</a><span class="k">def</span> <span class="nf">lookback_payoff</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">call</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">strike</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
+<div class="viewcode-block" id="lookback_payoff"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.lookback_payoff.html#pfhedge.nn.functional.lookback_payoff">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">lookback_payoff</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">call</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">strike</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Returns the payoff of a lookback option with a fixed strike.</span>
 
 <span class="sd">    .. seealso::</span>
@@ -398,7 +398,7 @@
         <span class="k">return</span> <span class="n">fn</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="n">strike</span> <span class="o">-</span> <span class="nb">input</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="american_binary_payoff"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.american_binary_payoff.html#pfhedge.nn.functional.american_binary_payoff">[docs]</a><span class="k">def</span> <span class="nf">american_binary_payoff</span><span class="p">(</span>
+<div class="viewcode-block" id="american_binary_payoff"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.american_binary_payoff.html#pfhedge.nn.functional.american_binary_payoff">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">american_binary_payoff</span><span class="p">(</span>
     <span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">call</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">strike</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Returns the payoff of an American binary option.</span>
@@ -426,7 +426,7 @@
         <span class="k">return</span> <span class="p">(</span><span class="nb">input</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">values</span> <span class="o">&lt;=</span> <span class="n">strike</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="nb">input</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="european_binary_payoff"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.european_binary_payoff.html#pfhedge.nn.functional.european_binary_payoff">[docs]</a><span class="k">def</span> <span class="nf">european_binary_payoff</span><span class="p">(</span>
+<div class="viewcode-block" id="european_binary_payoff"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.european_binary_payoff.html#pfhedge.nn.functional.european_binary_payoff">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">european_binary_payoff</span><span class="p">(</span>
     <span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">call</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">strike</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Returns the payoff of a European binary option.</span>
@@ -454,7 +454,7 @@
         <span class="k">return</span> <span class="p">(</span><span class="nb">input</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">strike</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="nb">input</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="european_forward_start_payoff"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.european_forward_start_payoff.html#pfhedge.nn.functional.european_forward_start_payoff">[docs]</a><span class="k">def</span> <span class="nf">european_forward_start_payoff</span><span class="p">(</span>
+<div class="viewcode-block" id="european_forward_start_payoff"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.european_forward_start_payoff.html#pfhedge.nn.functional.european_forward_start_payoff">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">european_forward_start_payoff</span><span class="p">(</span>
     <span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">strike</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">start_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">end_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Returns the payoff of a European forward start option.</span>
@@ -480,7 +480,7 @@
     <span class="k">return</span> <span class="n">fn</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="nb">input</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">end_index</span><span class="p">]</span> <span class="o">/</span> <span class="nb">input</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">start_index</span><span class="p">]</span> <span class="o">-</span> <span class="n">strike</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="exp_utility"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.exp_utility.html#pfhedge.nn.functional.exp_utility">[docs]</a><span class="k">def</span> <span class="nf">exp_utility</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
+<div class="viewcode-block" id="exp_utility"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.exp_utility.html#pfhedge.nn.functional.exp_utility">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">exp_utility</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sa">r</span><span class="sd">"""Applies an exponential utility function.</span>
 
 <span class="sd">    An exponential utility function is defined as:</span>
@@ -500,7 +500,7 @@
     <span class="k">return</span> <span class="o">-</span><span class="p">(</span><span class="o">-</span><span class="n">a</span> <span class="o">*</span> <span class="nb">input</span><span class="p">)</span><span class="o">.</span><span class="n">exp</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="isoelastic_utility"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.isoelastic_utility.html#pfhedge.nn.functional.isoelastic_utility">[docs]</a><span class="k">def</span> <span class="nf">isoelastic_utility</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
+<div class="viewcode-block" id="isoelastic_utility"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.isoelastic_utility.html#pfhedge.nn.functional.isoelastic_utility">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">isoelastic_utility</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sa">r</span><span class="sd">"""Applies an isoelastic utility function.</span>
 
 <span class="sd">    An isoelastic utility function is defined as:</span>
@@ -526,7 +526,7 @@
         <span class="k">return</span> <span class="nb">input</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="entropic_risk_measure"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.entropic_risk_measure.html#pfhedge.nn.functional.entropic_risk_measure">[docs]</a><span class="k">def</span> <span class="nf">entropic_risk_measure</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
+<div class="viewcode-block" id="entropic_risk_measure"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.entropic_risk_measure.html#pfhedge.nn.functional.entropic_risk_measure">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">entropic_risk_measure</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Returns the entropic risk measure.</span>
 
 <span class="sd">    See :class:`pfhedge.nn.EntropicRiskMeasure` for details.</span>
@@ -534,7 +534,7 @@
     <span class="k">return</span> <span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">logsumexp</span><span class="p">(</span><span class="o">-</span><span class="nb">input</span> <span class="o">*</span> <span class="n">a</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="nb">input</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="mi">0</span><span class="p">)))</span> <span class="o">/</span> <span class="n">a</span></div>
 
 
-<div class="viewcode-block" id="topp"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.topp.html#pfhedge.nn.functional.topp">[docs]</a><span class="k">def</span> <span class="nf">topp</span><span class="p">(</span>
+<div class="viewcode-block" id="topp"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.topp.html#pfhedge.nn.functional.topp">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">topp</span><span class="p">(</span>
     <span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">dim</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">largest</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"torch.return_types.return_types.topk"</span><span class="p">:</span>  <span class="c1"># type: ignore</span>
     <span class="c1"># ToDo(masanorihirano): in torch 1.9.0 or some versions (before 1.13.0), this type and alternatives do not exist)</span>
@@ -579,7 +579,7 @@
         <span class="k">return</span> <span class="nb">input</span><span class="o">.</span><span class="n">topk</span><span class="p">(</span><span class="n">ceil</span><span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="nb">input</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="n">dim</span><span class="p">)),</span> <span class="n">dim</span><span class="o">=</span><span class="n">dim</span><span class="p">,</span> <span class="n">largest</span><span class="o">=</span><span class="n">largest</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="expected_shortfall"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.expected_shortfall.html#pfhedge.nn.functional.expected_shortfall">[docs]</a><span class="k">def</span> <span class="nf">expected_shortfall</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">dim</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
+<div class="viewcode-block" id="expected_shortfall"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.expected_shortfall.html#pfhedge.nn.functional.expected_shortfall">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">expected_shortfall</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">dim</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Returns the expected shortfall of the given input tensor.</span>
 
 <span class="sd">    Args:</span>
@@ -605,15 +605,15 @@
         <span class="k">return</span> <span class="o">-</span><span class="n">topp</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="n">p</span><span class="p">,</span> <span class="n">largest</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="n">dim</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="n">dim</span><span class="p">)</span></div>
 
 
-<span class="k">def</span> <span class="nf">_min_values</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">dim</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_min_values</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">dim</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
     <span class="k">return</span> <span class="nb">input</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="k">if</span> <span class="n">dim</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">input</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="n">dim</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>
 
 
-<span class="k">def</span> <span class="nf">_max_values</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">dim</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_max_values</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">dim</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
     <span class="k">return</span> <span class="nb">input</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="k">if</span> <span class="n">dim</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">input</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="n">dim</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>
 
 
-<div class="viewcode-block" id="value_at_risk"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.value_at_risk.html#pfhedge.nn.functional.value_at_risk">[docs]</a><span class="k">def</span> <span class="nf">value_at_risk</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">dim</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
+<div class="viewcode-block" id="value_at_risk"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.value_at_risk.html#pfhedge.nn.functional.value_at_risk">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">value_at_risk</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">dim</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Returns the value at risk of the given input tensor.</span>
 
 <span class="sd">    Note:</span>
@@ -651,7 +651,7 @@
     <span class="k">return</span> <span class="n">output</span></div>
 
 
-<div class="viewcode-block" id="quadratic_cvar"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.quadratic_cvar.html#pfhedge.nn.functional.quadratic_cvar">[docs]</a><span class="k">def</span> <span class="nf">quadratic_cvar</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">lam</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">dim</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
+<div class="viewcode-block" id="quadratic_cvar"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.quadratic_cvar.html#pfhedge.nn.functional.quadratic_cvar">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">quadratic_cvar</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">lam</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">dim</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Returns the Quadratic CVaR of the given input tensor.</span>
 
 <span class="sd">    .. math::</span>
@@ -688,7 +688,7 @@
     <span class="n">base</span> <span class="o">=</span> <span class="nb">input</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="n">dim</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="nb">input</span> <span class="o">=</span> <span class="nb">input</span> <span class="o">-</span> <span class="n">base</span>
 
-    <span class="k">def</span> <span class="nf">fn_target</span><span class="p">(</span><span class="n">omega</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fn_target</span><span class="p">(</span><span class="n">omega</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">fn</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="o">-</span><span class="n">omega</span> <span class="o">-</span> <span class="nb">input</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="n">dim</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
     <span class="n">lower</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">amin</span><span class="p">(</span><span class="o">-</span><span class="nb">input</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="n">dim</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">-</span> <span class="mf">1e-8</span>
@@ -710,7 +710,7 @@
     <span class="p">)</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="n">dim</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="leaky_clamp"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.leaky_clamp.html#pfhedge.nn.functional.leaky_clamp">[docs]</a><span class="k">def</span> <span class="nf">leaky_clamp</span><span class="p">(</span>
+<div class="viewcode-block" id="leaky_clamp"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.leaky_clamp.html#pfhedge.nn.functional.leaky_clamp">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">leaky_clamp</span><span class="p">(</span>
     <span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="nb">min</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="nb">max</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -743,7 +743,7 @@
     <span class="k">return</span> <span class="n">x</span></div>
 
 
-<div class="viewcode-block" id="clamp"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.clamp.html#pfhedge.nn.functional.clamp">[docs]</a><span class="k">def</span> <span class="nf">clamp</span><span class="p">(</span>
+<div class="viewcode-block" id="clamp"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.clamp.html#pfhedge.nn.functional.clamp">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">clamp</span><span class="p">(</span>
     <span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="nb">min</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="nb">max</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -762,7 +762,7 @@
     <span class="k">return</span> <span class="n">output</span></div>
 
 
-<div class="viewcode-block" id="realized_variance"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.realized_variance.html#pfhedge.nn.functional.realized_variance">[docs]</a><span class="k">def</span> <span class="nf">realized_variance</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">dt</span><span class="p">:</span> <span class="n">TensorOrScalar</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
+<div class="viewcode-block" id="realized_variance"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.realized_variance.html#pfhedge.nn.functional.realized_variance">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">realized_variance</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">dt</span><span class="p">:</span> <span class="n">TensorOrScalar</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sa">r</span><span class="sd">"""Returns the realized variance of the price.</span>
 
 <span class="sd">    Realized variance :math:`\sigma^2` of the stock price :math:`S` is defined as:</span>
@@ -792,7 +792,7 @@
     <span class="k">return</span> <span class="nb">input</span><span class="o">.</span><span class="n">log</span><span class="p">()</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">square</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">dt</span></div>
 
 
-<div class="viewcode-block" id="realized_volatility"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.realized_volatility.html#pfhedge.nn.functional.realized_volatility">[docs]</a><span class="k">def</span> <span class="nf">realized_volatility</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">dt</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">Tensor</span><span class="p">,</span> <span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
+<div class="viewcode-block" id="realized_volatility"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.realized_volatility.html#pfhedge.nn.functional.realized_volatility">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">realized_volatility</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">dt</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">Tensor</span><span class="p">,</span> <span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Returns the realized volatility of the price.</span>
 <span class="sd">    It is square root of :func:`realized_variance`.</span>
 
@@ -812,7 +812,7 @@
     <span class="k">return</span> <span class="n">realized_variance</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="n">dt</span><span class="p">)</span><span class="o">.</span><span class="n">sqrt</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="pl"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.pl.html#pfhedge.nn.functional.pl">[docs]</a><span class="k">def</span> <span class="nf">pl</span><span class="p">(</span>
+<div class="viewcode-block" id="pl"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.pl.html#pfhedge.nn.functional.pl">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">pl</span><span class="p">(</span>
     <span class="n">spot</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">unit</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">cost</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -904,7 +904,7 @@
     <span class="k">return</span> <span class="n">output</span></div>
 
 
-<div class="viewcode-block" id="terminal_value"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.terminal_value.html#pfhedge.nn.functional.terminal_value">[docs]</a><span class="k">def</span> <span class="nf">terminal_value</span><span class="p">(</span>
+<div class="viewcode-block" id="terminal_value"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.terminal_value.html#pfhedge.nn.functional.terminal_value">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">terminal_value</span><span class="p">(</span>
     <span class="n">spot</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">unit</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">cost</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -921,7 +921,7 @@
     <span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="ncdf"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.ncdf.html#pfhedge.nn.functional.ncdf">[docs]</a><span class="k">def</span> <span class="nf">ncdf</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
+<div class="viewcode-block" id="ncdf"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.ncdf.html#pfhedge.nn.functional.ncdf">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">ncdf</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sa">r</span><span class="sd">"""Returns a new tensor with the normal cumulative distribution function.</span>
 
 <span class="sd">    .. math::</span>
@@ -945,7 +945,7 @@
     <span class="k">return</span> <span class="n">Normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="nb">input</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="npdf"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.npdf.html#pfhedge.nn.functional.npdf">[docs]</a><span class="k">def</span> <span class="nf">npdf</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
+<div class="viewcode-block" id="npdf"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.npdf.html#pfhedge.nn.functional.npdf">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">npdf</span><span class="p">(</span><span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sa">r</span><span class="sd">"""Returns a new tensor with the normal distribution function.</span>
 
 <span class="sd">    .. math::</span>
@@ -967,7 +967,7 @@
     <span class="k">return</span> <span class="n">Normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span><span class="o">.</span><span class="n">log_prob</span><span class="p">(</span><span class="nb">input</span><span class="p">)</span><span class="o">.</span><span class="n">exp</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="d1"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.d1.html#pfhedge.nn.functional.d1">[docs]</a><span class="k">def</span> <span class="nf">d1</span><span class="p">(</span>
+<div class="viewcode-block" id="d1"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.d1.html#pfhedge.nn.functional.d1">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">d1</span><span class="p">(</span>
     <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">TensorOrScalar</span><span class="p">,</span>
     <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">TensorOrScalar</span><span class="p">,</span>
     <span class="n">volatility</span><span class="p">:</span> <span class="n">TensorOrScalar</span><span class="p">,</span>
@@ -1004,7 +1004,7 @@
     <span class="k">return</span> <span class="n">output</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">s</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">logical_or</span><span class="p">(</span><span class="n">variance</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">),</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">output</span><span class="p">))</span></div>
 
 
-<div class="viewcode-block" id="d2"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.d2.html#pfhedge.nn.functional.d2">[docs]</a><span class="k">def</span> <span class="nf">d2</span><span class="p">(</span>
+<div class="viewcode-block" id="d2"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.d2.html#pfhedge.nn.functional.d2">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">d2</span><span class="p">(</span>
     <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">TensorOrScalar</span><span class="p">,</span>
     <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">TensorOrScalar</span><span class="p">,</span>
     <span class="n">volatility</span><span class="p">:</span> <span class="n">TensorOrScalar</span><span class="p">,</span>
@@ -1041,7 +1041,7 @@
     <span class="k">return</span> <span class="n">output</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">s</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">logical_or</span><span class="p">(</span><span class="n">variance</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">),</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">output</span><span class="p">))</span></div>
 
 
-<span class="k">def</span> <span class="nf">ww_width</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">ww_width</span><span class="p">(</span>
     <span class="n">gamma</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">spot</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">cost</span><span class="p">:</span> <span class="n">TensorOrScalar</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="n">TensorOrScalar</span> <span class="o">=</span> <span class="mf">1.0</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">    </span><span class="sa">r</span><span class="sd">"""Returns half-width of the no-transaction band for</span>
@@ -1061,7 +1061,7 @@
     <span class="k">return</span> <span class="p">(</span><span class="n">cost</span> <span class="o">*</span> <span class="p">(</span><span class="mi">3</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">gamma</span><span class="o">.</span><span class="n">square</span><span class="p">()</span> <span class="o">*</span> <span class="n">spot</span> <span class="o">/</span> <span class="n">a</span><span class="p">)</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="svi_variance"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.svi_variance.html#pfhedge.nn.functional.svi_variance">[docs]</a><span class="k">def</span> <span class="nf">svi_variance</span><span class="p">(</span>
+<div class="viewcode-block" id="svi_variance"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.svi_variance.html#pfhedge.nn.functional.svi_variance">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">svi_variance</span><span class="p">(</span>
     <span class="nb">input</span><span class="p">:</span> <span class="n">TensorOrScalar</span><span class="p">,</span>
     <span class="n">a</span><span class="p">:</span> <span class="n">TensorOrScalar</span><span class="p">,</span>
     <span class="n">b</span><span class="p">:</span> <span class="n">TensorOrScalar</span><span class="p">,</span>
@@ -1089,7 +1089,7 @@
     <span class="k">return</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="o">*</span> <span class="p">(</span><span class="n">rho</span> <span class="o">*</span> <span class="n">k_m</span> <span class="o">+</span> <span class="p">(</span><span class="n">k_m</span><span class="o">.</span><span class="n">square</span><span class="p">()</span> <span class="o">+</span> <span class="n">sigma</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sqrt</span><span class="p">())</span></div>
 
 
-<div class="viewcode-block" id="bilerp"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bilerp.html#pfhedge.nn.functional.bilerp">[docs]</a><span class="k">def</span> <span class="nf">bilerp</span><span class="p">(</span>
+<div class="viewcode-block" id="bilerp"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bilerp.html#pfhedge.nn.functional.bilerp">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">bilerp</span><span class="p">(</span>
     <span class="n">input1</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">input2</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">input3</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
@@ -1130,13 +1130,13 @@
     <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">lerp</span><span class="p">(</span><span class="n">lerp1</span><span class="p">,</span> <span class="n">lerp2</span><span class="p">,</span> <span class="n">weight2</span><span class="p">)</span></div>
 
 
-<span class="k">def</span> <span class="nf">_bs_theta_gamma_relation</span><span class="p">(</span><span class="n">gamma</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">spot</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">volatility</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_bs_theta_gamma_relation</span><span class="p">(</span><span class="n">gamma</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">spot</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">volatility</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
     <span class="c1"># theta = -(1/2) * vola^2 * spot^2 * gamma</span>
     <span class="c1"># by Black-Scholes formula</span>
     <span class="k">return</span> <span class="o">-</span><span class="n">gamma</span> <span class="o">*</span> <span class="n">volatility</span><span class="o">.</span><span class="n">square</span><span class="p">()</span> <span class="o">*</span> <span class="n">spot</span><span class="o">.</span><span class="n">square</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span>
 
 
-<span class="k">def</span> <span class="nf">_bs_vega_gamma_relation</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_bs_vega_gamma_relation</span><span class="p">(</span>
     <span class="n">gamma</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">spot</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">volatility</span><span class="p">:</span> <span class="n">Tensor</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
     <span class="c1"># vega = vola * spot^2 * time * gamma</span>
@@ -1145,7 +1145,7 @@
     <span class="k">return</span> <span class="n">gamma</span> <span class="o">*</span> <span class="n">volatility</span> <span class="o">*</span> <span class="n">spot</span><span class="o">.</span><span class="n">square</span><span class="p">()</span> <span class="o">*</span> <span class="n">time_to_maturity</span>
 
 
-<div class="viewcode-block" id="bs_european_price"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_european_price.html#pfhedge.nn.functional.bs_european_price">[docs]</a><span class="k">def</span> <span class="nf">bs_european_price</span><span class="p">(</span>
+<div class="viewcode-block" id="bs_european_price"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_european_price.html#pfhedge.nn.functional.bs_european_price">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">bs_european_price</span><span class="p">(</span>
     <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">volatility</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
@@ -1187,7 +1187,7 @@
     <span class="k">return</span> <span class="n">price</span></div>
 
 
-<div class="viewcode-block" id="bs_european_delta"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_european_delta.html#pfhedge.nn.functional.bs_european_delta">[docs]</a><span class="k">def</span> <span class="nf">bs_european_delta</span><span class="p">(</span>
+<div class="viewcode-block" id="bs_european_delta"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_european_delta.html#pfhedge.nn.functional.bs_european_delta">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">bs_european_delta</span><span class="p">(</span>
     <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">volatility</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
@@ -1227,7 +1227,7 @@
     <span class="k">return</span> <span class="n">delta</span></div>
 
 
-<div class="viewcode-block" id="bs_european_gamma"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_european_gamma.html#pfhedge.nn.functional.bs_european_gamma">[docs]</a><span class="k">def</span> <span class="nf">bs_european_gamma</span><span class="p">(</span>
+<div class="viewcode-block" id="bs_european_gamma"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_european_gamma.html#pfhedge.nn.functional.bs_european_gamma">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">bs_european_gamma</span><span class="p">(</span>
     <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">volatility</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
@@ -1269,7 +1269,7 @@
     <span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="bs_european_vega"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_european_vega.html#pfhedge.nn.functional.bs_european_vega">[docs]</a><span class="k">def</span> <span class="nf">bs_european_vega</span><span class="p">(</span>
+<div class="viewcode-block" id="bs_european_vega"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_european_vega.html#pfhedge.nn.functional.bs_european_vega">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">bs_european_vega</span><span class="p">(</span>
     <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">volatility</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
@@ -1284,7 +1284,7 @@
     <span class="k">return</span> <span class="n">npdf</span><span class="p">(</span><span class="n">d1</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">v</span><span class="p">))</span> <span class="o">*</span> <span class="n">price</span> <span class="o">*</span> <span class="n">t</span><span class="o">.</span><span class="n">sqrt</span><span class="p">()</span></div>
 
 
-<div class="viewcode-block" id="bs_european_theta"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_european_theta.html#pfhedge.nn.functional.bs_european_theta">[docs]</a><span class="k">def</span> <span class="nf">bs_european_theta</span><span class="p">(</span>
+<div class="viewcode-block" id="bs_european_theta"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_european_theta.html#pfhedge.nn.functional.bs_european_theta">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">bs_european_theta</span><span class="p">(</span>
     <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">volatility</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
@@ -1304,7 +1304,7 @@
     <span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="bs_european_binary_price"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_european_binary_price.html#pfhedge.nn.functional.bs_european_binary_price">[docs]</a><span class="k">def</span> <span class="nf">bs_european_binary_price</span><span class="p">(</span>
+<div class="viewcode-block" id="bs_european_binary_price"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_european_binary_price.html#pfhedge.nn.functional.bs_european_binary_price">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">bs_european_binary_price</span><span class="p">(</span>
     <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">volatility</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
@@ -1322,7 +1322,7 @@
     <span class="k">return</span> <span class="n">price</span></div>
 
 
-<div class="viewcode-block" id="bs_european_binary_delta"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_european_binary_delta.html#pfhedge.nn.functional.bs_european_binary_delta">[docs]</a><span class="k">def</span> <span class="nf">bs_european_binary_delta</span><span class="p">(</span>
+<div class="viewcode-block" id="bs_european_binary_delta"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_european_binary_delta.html#pfhedge.nn.functional.bs_european_binary_delta">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">bs_european_binary_delta</span><span class="p">(</span>
     <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">volatility</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
@@ -1348,7 +1348,7 @@
     <span class="k">return</span> <span class="n">delta</span></div>
 
 
-<div class="viewcode-block" id="bs_european_binary_gamma"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_european_binary_gamma.html#pfhedge.nn.functional.bs_european_binary_gamma">[docs]</a><span class="k">def</span> <span class="nf">bs_european_binary_gamma</span><span class="p">(</span>
+<div class="viewcode-block" id="bs_european_binary_gamma"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_european_binary_gamma.html#pfhedge.nn.functional.bs_european_binary_gamma">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">bs_european_binary_gamma</span><span class="p">(</span>
     <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">volatility</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
@@ -1372,7 +1372,7 @@
     <span class="k">return</span> <span class="n">gamma</span></div>
 
 
-<div class="viewcode-block" id="bs_european_binary_vega"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_european_binary_vega.html#pfhedge.nn.functional.bs_european_binary_vega">[docs]</a><span class="k">def</span> <span class="nf">bs_european_binary_vega</span><span class="p">(</span>
+<div class="viewcode-block" id="bs_european_binary_vega"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_european_binary_vega.html#pfhedge.nn.functional.bs_european_binary_vega">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">bs_european_binary_vega</span><span class="p">(</span>
     <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">volatility</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
@@ -1396,7 +1396,7 @@
     <span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="bs_european_binary_theta"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_european_binary_theta.html#pfhedge.nn.functional.bs_european_binary_theta">[docs]</a><span class="k">def</span> <span class="nf">bs_european_binary_theta</span><span class="p">(</span>
+<div class="viewcode-block" id="bs_european_binary_theta"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_european_binary_theta.html#pfhedge.nn.functional.bs_european_binary_theta">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">bs_european_binary_theta</span><span class="p">(</span>
     <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">volatility</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
@@ -1418,7 +1418,7 @@
     <span class="k">return</span> <span class="n">_bs_theta_gamma_relation</span><span class="p">(</span><span class="n">gamma</span><span class="p">,</span> <span class="n">spot</span><span class="o">=</span><span class="n">spot</span><span class="p">,</span> <span class="n">volatility</span><span class="o">=</span><span class="n">volatility</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="bs_american_binary_price"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_american_binary_price.html#pfhedge.nn.functional.bs_american_binary_price">[docs]</a><span class="k">def</span> <span class="nf">bs_american_binary_price</span><span class="p">(</span>
+<div class="viewcode-block" id="bs_american_binary_price"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_american_binary_price.html#pfhedge.nn.functional.bs_american_binary_price">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">bs_american_binary_price</span><span class="p">(</span>
     <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">max_log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
@@ -1438,7 +1438,7 @@
     <span class="k">return</span> <span class="n">p</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">max_log_moneyness</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">p</span><span class="p">))</span></div>
 
 
-<div class="viewcode-block" id="bs_american_binary_delta"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_american_binary_delta.html#pfhedge.nn.functional.bs_american_binary_delta">[docs]</a><span class="k">def</span> <span class="nf">bs_american_binary_delta</span><span class="p">(</span>
+<div class="viewcode-block" id="bs_american_binary_delta"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_american_binary_delta.html#pfhedge.nn.functional.bs_american_binary_delta">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">bs_american_binary_delta</span><span class="p">(</span>
     <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">max_log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
@@ -1465,7 +1465,7 @@
     <span class="k">return</span> <span class="n">p</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">max_log_moneyness</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">p</span><span class="p">))</span></div>
 
 
-<div class="viewcode-block" id="bs_american_binary_gamma"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_american_binary_gamma.html#pfhedge.nn.functional.bs_american_binary_gamma">[docs]</a><span class="k">def</span> <span class="nf">bs_american_binary_gamma</span><span class="p">(</span>
+<div class="viewcode-block" id="bs_american_binary_gamma"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_american_binary_gamma.html#pfhedge.nn.functional.bs_american_binary_gamma">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">bs_american_binary_gamma</span><span class="p">(</span>
     <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">max_log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
@@ -1492,7 +1492,7 @@
     <span class="k">return</span> <span class="n">p</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">max_log_moneyness</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">p</span><span class="p">))</span></div>
 
 
-<div class="viewcode-block" id="bs_american_binary_vega"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_american_binary_vega.html#pfhedge.nn.functional.bs_american_binary_vega">[docs]</a><span class="k">def</span> <span class="nf">bs_american_binary_vega</span><span class="p">(</span>
+<div class="viewcode-block" id="bs_american_binary_vega"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_american_binary_vega.html#pfhedge.nn.functional.bs_american_binary_vega">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">bs_american_binary_vega</span><span class="p">(</span>
     <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">max_log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
@@ -1516,7 +1516,7 @@
     <span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="bs_american_binary_theta"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_american_binary_theta.html#pfhedge.nn.functional.bs_american_binary_theta">[docs]</a><span class="k">def</span> <span class="nf">bs_american_binary_theta</span><span class="p">(</span>
+<div class="viewcode-block" id="bs_american_binary_theta"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_american_binary_theta.html#pfhedge.nn.functional.bs_american_binary_theta">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">bs_american_binary_theta</span><span class="p">(</span>
     <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">max_log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
@@ -1538,7 +1538,7 @@
     <span class="k">return</span> <span class="n">_bs_theta_gamma_relation</span><span class="p">(</span><span class="n">gamma</span><span class="p">,</span> <span class="n">spot</span><span class="o">=</span><span class="n">spot</span><span class="p">,</span> <span class="n">volatility</span><span class="o">=</span><span class="n">volatility</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="bs_lookback_price"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_lookback_price.html#pfhedge.nn.functional.bs_lookback_price">[docs]</a><span class="k">def</span> <span class="nf">bs_lookback_price</span><span class="p">(</span>
+<div class="viewcode-block" id="bs_lookback_price"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_lookback_price.html#pfhedge.nn.functional.bs_lookback_price">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">bs_lookback_price</span><span class="p">(</span>
     <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">max_log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
@@ -1575,7 +1575,7 @@
     <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="nb">max</span> <span class="o">&lt;</span> <span class="n">strike</span><span class="p">,</span> <span class="n">price_0</span><span class="p">,</span> <span class="n">price_1</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="bs_lookback_delta"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_lookback_delta.html#pfhedge.nn.functional.bs_lookback_delta">[docs]</a><span class="k">def</span> <span class="nf">bs_lookback_delta</span><span class="p">(</span>
+<div class="viewcode-block" id="bs_lookback_delta"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_lookback_delta.html#pfhedge.nn.functional.bs_lookback_delta">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">bs_lookback_delta</span><span class="p">(</span>
     <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">max_log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
@@ -1597,7 +1597,7 @@
     <span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="bs_lookback_gamma"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_lookback_gamma.html#pfhedge.nn.functional.bs_lookback_gamma">[docs]</a><span class="k">def</span> <span class="nf">bs_lookback_gamma</span><span class="p">(</span>
+<div class="viewcode-block" id="bs_lookback_gamma"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_lookback_gamma.html#pfhedge.nn.functional.bs_lookback_gamma">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">bs_lookback_gamma</span><span class="p">(</span>
     <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">max_log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
@@ -1619,7 +1619,7 @@
     <span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="bs_lookback_vega"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_lookback_vega.html#pfhedge.nn.functional.bs_lookback_vega">[docs]</a><span class="k">def</span> <span class="nf">bs_lookback_vega</span><span class="p">(</span>
+<div class="viewcode-block" id="bs_lookback_vega"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_lookback_vega.html#pfhedge.nn.functional.bs_lookback_vega">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">bs_lookback_vega</span><span class="p">(</span>
     <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">max_log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
@@ -1643,7 +1643,7 @@
     <span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="bs_lookback_theta"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_lookback_theta.html#pfhedge.nn.functional.bs_lookback_theta">[docs]</a><span class="k">def</span> <span class="nf">bs_lookback_theta</span><span class="p">(</span>
+<div class="viewcode-block" id="bs_lookback_theta"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.bs_lookback_theta.html#pfhedge.nn.functional.bs_lookback_theta">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">bs_lookback_theta</span><span class="p">(</span>
     <span class="n">log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">max_log_moneyness</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
     <span class="n">time_to_maturity</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span>
@@ -1665,7 +1665,7 @@
     <span class="k">return</span> <span class="n">_bs_theta_gamma_relation</span><span class="p">(</span><span class="n">gamma</span><span class="p">,</span> <span class="n">spot</span><span class="o">=</span><span class="n">spot</span><span class="p">,</span> <span class="n">volatility</span><span class="o">=</span><span class="n">volatility</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="box_muller"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.box_muller.html#pfhedge.nn.functional.box_muller">[docs]</a><span class="k">def</span> <span class="nf">box_muller</span><span class="p">(</span>
+<div class="viewcode-block" id="box_muller"><a class="viewcode-back" href="../../../generated/pfhedge.nn.functional.box_muller.html#pfhedge.nn.functional.box_muller">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">box_muller</span><span class="p">(</span>
     <span class="n">input1</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">input2</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="n">epsilon</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-10</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">Tensor</span><span class="p">]:</span>
 <span class="w">    </span><span class="sa">r</span><span class="sd">"""Returns two tensors obtained by applying Box-Muller transformation to two input tensors.</span>

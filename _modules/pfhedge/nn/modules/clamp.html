@@ -327,18 +327,18 @@
         </div>
         <article role="main">
           <h1>Source code for pfhedge.nn.modules.clamp</h1><div class="highlight"><pre>
-<span></span><span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Optional</span>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
 
-<span class="kn">from</span> <span class="nn">torch</span> <span class="kn">import</span> <span class="n">Tensor</span>
-<span class="kn">from</span> <span class="nn">torch.nn</span> <span class="kn">import</span> <span class="n">Module</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tensor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="kn">import</span> <span class="n">Module</span>
 
-<span class="kn">from</span> <span class="nn">pfhedge._utils.str</span> <span class="kn">import</span> <span class="n">_format_float</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pfhedge._utils.str</span><span class="w"> </span><span class="kn">import</span> <span class="n">_format_float</span>
 
-<span class="kn">from</span> <span class="nn">..functional</span> <span class="kn">import</span> <span class="n">clamp</span>
-<span class="kn">from</span> <span class="nn">..functional</span> <span class="kn">import</span> <span class="n">leaky_clamp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..functional</span><span class="w"> </span><span class="kn">import</span> <span class="n">clamp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..functional</span><span class="w"> </span><span class="kn">import</span> <span class="n">leaky_clamp</span>
 
 
-<div class="viewcode-block" id="LeakyClamp"><a class="viewcode-back" href="../../../../generated/pfhedge.nn.LeakyClamp.html#pfhedge.nn.LeakyClamp">[docs]</a><span class="k">class</span> <span class="nc">LeakyClamp</span><span class="p">(</span><span class="n">Module</span><span class="p">):</span>
+<div class="viewcode-block" id="LeakyClamp"><a class="viewcode-back" href="../../../../generated/pfhedge.nn.LeakyClamp.html#pfhedge.nn.LeakyClamp">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">LeakyClamp</span><span class="p">(</span><span class="n">Module</span><span class="p">):</span>
 <span class="w">    </span><span class="sa">r</span><span class="sd">"""Leakily clamp all elements in ``input`` into the range :math:`[\min, \max]`.</span>
 
 <span class="sd">    The bounds :math:`\min` and :math:`\max` can be tensors.</span>
@@ -396,15 +396,15 @@
 <span class="sd">                 8.0000e-01,  9.0000e-01,  1.0000e+00,  1.0010e+00,  1.0020e+00])</span>
 <span class="sd">    """</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">clamped_slope</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.01</span><span class="p">,</span> <span class="n">inverted_output</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"mean"</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">clamped_slope</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.01</span><span class="p">,</span> <span class="n">inverted_output</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"mean"</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">clamped_slope</span> <span class="o">=</span> <span class="n">clamped_slope</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">inverted_output</span> <span class="o">=</span> <span class="n">inverted_output</span>
 
-    <span class="k">def</span> <span class="nf">extra_repr</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">extra_repr</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">return</span> <span class="s2">"clamped_slope="</span> <span class="o">+</span> <span class="n">_format_float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">clamped_slope</span><span class="p">)</span>
 
-<div class="viewcode-block" id="LeakyClamp.forward"><a class="viewcode-back" href="../../../../generated/pfhedge.nn.LeakyClamp.html#pfhedge.nn.LeakyClamp.forward">[docs]</a>    <span class="k">def</span> <span class="nf">forward</span><span class="p">(</span>
+<div class="viewcode-block" id="LeakyClamp.forward"><a class="viewcode-back" href="../../../../generated/pfhedge.nn.LeakyClamp.html#pfhedge.nn.LeakyClamp.forward">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="nb">min</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">max</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">        </span><span class="sa">r</span><span class="sd">"""Clamp all elements in ``input`` into the range :math:`[\min, \max]`.</span>
@@ -420,7 +420,7 @@
         <span class="k">return</span> <span class="n">leaky_clamp</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="nb">min</span><span class="o">=</span><span class="nb">min</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="nb">max</span><span class="p">,</span> <span class="n">clamped_slope</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">clamped_slope</span><span class="p">)</span></div></div>
 
 
-<div class="viewcode-block" id="Clamp"><a class="viewcode-back" href="../../../../generated/pfhedge.nn.Clamp.html#pfhedge.nn.Clamp">[docs]</a><span class="k">class</span> <span class="nc">Clamp</span><span class="p">(</span><span class="n">Module</span><span class="p">):</span>
+<div class="viewcode-block" id="Clamp"><a class="viewcode-back" href="../../../../generated/pfhedge.nn.Clamp.html#pfhedge.nn.Clamp">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">Clamp</span><span class="p">(</span><span class="n">Module</span><span class="p">):</span>
 <span class="w">    </span><span class="sa">r</span><span class="sd">"""Clamp all elements in ``input`` into the range :math:`[\min, \max]`.</span>
 
 <span class="sd">    The bounds :math:`\min` and :math:`\max` can be tensors.</span>
@@ -485,7 +485,7 @@
 <span class="sd">        tensor([0.0000, 0.5000])</span>
 <span class="sd">    """</span>
 
-<div class="viewcode-block" id="Clamp.forward"><a class="viewcode-back" href="../../../../generated/pfhedge.nn.Clamp.html#pfhedge.nn.Clamp.forward">[docs]</a>    <span class="k">def</span> <span class="nf">forward</span><span class="p">(</span>
+<div class="viewcode-block" id="Clamp.forward"><a class="viewcode-back" href="../../../../generated/pfhedge.nn.Clamp.html#pfhedge.nn.Clamp.forward">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="nb">input</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">,</span> <span class="nb">min</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">max</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tensor</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
 <span class="w">        </span><span class="sa">r</span><span class="sd">"""Clamp all elements in ``input`` into the range :math:`[\min, \max]`.</span>

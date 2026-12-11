@@ -331,11 +331,11 @@
 <h1>Getting Started<a class="headerlink" href="#getting-started" title="Permalink to this headline">¶</a></h1>
 <a class="reference external image-reference" href="https://colab.research.google.com/github/pfnet-research/pfhedge/blob/main/examples/example_readme.ipynb"><img alt="https://colab.research.google.com/assets/colab-badge.svg" src="https://colab.research.google.com/assets/colab-badge.svg"/></a>
 <p>Here is a minimal example to try out Deep Hedging.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">torch</span>
-<span class="kn">from</span> <span class="nn">pfhedge.instruments</span> <span class="kn">import</span> <span class="n">BrownianStock</span>
-<span class="kn">from</span> <span class="nn">pfhedge.instruments</span> <span class="kn">import</span> <span class="n">EuropeanOption</span>
-<span class="kn">from</span> <span class="nn">pfhedge.nn</span> <span class="kn">import</span> <span class="n">Hedger</span>
-<span class="kn">from</span> <span class="nn">pfhedge.nn</span> <span class="kn">import</span> <span class="n">MultiLayerPerceptron</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pfhedge.instruments</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrownianStock</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pfhedge.instruments</span><span class="w"> </span><span class="kn">import</span> <span class="n">EuropeanOption</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pfhedge.nn</span><span class="w"> </span><span class="kn">import</span> <span class="n">Hedger</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pfhedge.nn</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiLayerPerceptron</span>
 
 <span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
 
