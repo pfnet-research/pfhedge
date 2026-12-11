@@ -50,11 +50,12 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install
+        env:
+          TORCH_VERSION: ${{ matrix.torch-version }}
         run: |
           pip install poetry
+          poetry add --lock "torch==${TORCH_VERSION}"
           poetry install
-          poetry run pip uninstall -y torch
-          poetry run pip install torch==${{ matrix.torch-version }}
 
       - name: Run doctest
         run: make doctest
