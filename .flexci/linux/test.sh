@@ -15,19 +15,19 @@ pyenv install ${python_version}
 pyenv global ${python_version}
 eval "$(pyenv init --path)"
 
-curl -sSL https://install.python-poetry.org | python -
-export PATH="${HOME}/.local/bin:${PATH}"
+# Let pip select a Poetry version compatible with the test interpreter.
+python -m pip install poetry
 
-poetry install
+python -m poetry install
 
-poetry run pip uninstall -y torch
-poetry run pip install --no-cache-dir "torch>=2.0.0,<3"
+python -m poetry run pip uninstall -y torch
+python -m poetry run pip install --no-cache-dir "torch>=2.0.0,<3"
 
-poetry run pytest -m gpu pfhedge .
+python -m poetry run pytest -m gpu pfhedge .
 
-poetry run pip uninstall -y torch
-poetry run pip install --no-cache-dir "torch<2.0.0"
+python -m poetry run pip uninstall -y torch
+python -m poetry run pip install --no-cache-dir "torch<2.0.0"
 
-poetry run pytest -m gpu --cov-report=html --cov pfhedge .
+python -m poetry run pytest -m gpu --cov-report=html --cov pfhedge .
 
 mv htmlcov /output/htmlcov
