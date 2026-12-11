@@ -12,8 +12,9 @@
 # 2. `release` job runs:
 #     - Create a PyPI package
 #     - Create a release on GitHub
-#     - Release the package on PyPI
-# 3. `delete-branch` job runs:
+# 3. `publish` job runs:
+#     - Release the package on PyPI with Trusted Publishing
+# 4. `delete-branch` job runs:
 #     - Delete the release branch
 name: Release
 on:
@@ -37,15 +38,17 @@ jobs:
            BRANCH: ${{ github.event.pull_request.head.ref }}
        - name: Print the tag name for debugging
          run: echo "${{ steps.get_version.outputs.TAG }}"
-       - uses: actions/checkout@v2
+       - uses: actions/checkout@v4
        - name: Create a corresponding tag branch
+         env:
+           BRANCH: ${{ github.event.pull_request.head.ref }}
          run: |
            git config --global user.email "github-actions[bot]@users.noreply.github.com"
            git config --global user.name "github-actions[bot]"
-           git fetch origin ${{ github.event.pull_request.head.ref }}
+           git fetch origin "$BRANCH"
            git checkout main
-           git tag -a `echo '${{ github.event.pull_request.head.ref }}' | sed 's/release\///'` -m " "
-           git push origin `echo '${{ github.event.pull_request.head.ref }}' | sed 's/release\///'`
+           git tag -a "${BRANCH#release/}" -m " "
+           git push origin "${BRANCH#release/}"
 
   release:
     name: release
@@ -63,7 +66,7 @@ jobs:
         echo "TAG=$(echo $BRANCH | cut -d / -f 2)" >> $GITHUB_OUTPUT
       env:
         BRANCH: ${{ github.event.pull_request.head.ref }}
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
     - name: Set up Python ${{ matrix.python-version }}
       uses: actions/setup-python@v2.2.2
       with:
@@ -122,15 +125,35 @@ jobs:
         asset_path: dist/checksums.txt
         asset_name: pfhedge-${{ steps.get_version.outputs.TAG }}-checksums.txt
         asset_content_type: text/plain
-    - name: Release the version to PyPI
-      run: |
-        poetry publish --username __token__ --password ${{ secrets.PYPI_TOKEN }}
+    - name: Save distributions for PyPI
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: dist
+        path: |
+          dist/*.tar.gz
+          dist/*.whl
+        if-no-files-found: error
+
+  publish:
+    needs: [release]
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
 
   delete-branch:
     runs-on: ubuntu-latest
-    needs: [tagging, release]
+    needs: [tagging, release, publish]
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
     - name: Delete the release branch
+      env:
+        BRANCH: ${{ github.event.pull_request.head.ref }}
       run: |
-        git push --delete origin ${{ github.event.pull_request.head.ref }}
+        git push --delete origin "$BRANCH"
