@@ -52,7 +52,7 @@ jobs:
 
   release:
     name: release
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [tagging]
     strategy:
       # NOTE: Only one version should be set (It is aimed to reduce the cost to change versions)
@@ -68,7 +68,7 @@ jobs:
         BRANCH: ${{ github.event.pull_request.head.ref }}
     - uses: actions/checkout@v4
     - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v2.2.2
+      uses: actions/setup-python@v7
       with:
         python-version: ${{ matrix.python-version }}
     - name: Install dependencies

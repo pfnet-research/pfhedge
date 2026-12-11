@@ -23,7 +23,7 @@ jobs:
   test:
     name: Test
 
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     strategy:
       matrix:
@@ -45,16 +45,17 @@ jobs:
     steps:
       - uses: actions/checkout@v2
 
-      - uses: actions/setup-python@v2
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
 
       - name: Install
+        env:
+          TORCH_VERSION: ${{ matrix.torch-version }}
         run: |
           pip install poetry
+          poetry add --lock "torch==${TORCH_VERSION}"
           poetry install
-          poetry run pip uninstall -y torch
-          poetry run pip install torch==${{ matrix.torch-version }}
 
       - name: Run doctest
         run: make doctest
@@ -70,7 +71,7 @@ jobs:
 
   lint:
     name: Lint (pysen)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     outputs:
       status: ${{ job.status }}
@@ -78,7 +79,7 @@ jobs:
     steps:
       - uses: actions/checkout@v2
 
-      - uses: actions/setup-python@v2
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
@@ -89,7 +90,7 @@ jobs:
   format:
     name: Format
 
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     needs: lint
 
@@ -98,7 +99,7 @@ jobs:
     steps:
       - uses: actions/checkout@v2
 
-      - uses: actions/setup-python@v2
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
