@@ -18,10 +18,9 @@ eval "$(pyenv init --path)"
 # Let pip select a Poetry version compatible with the test interpreter.
 python -m pip install poetry
 
+# PyTorch 2.11 switched the Linux PyPI wheels to CUDA 13.
+python -m poetry add --lock "torch>=2.0.0,<2.11"
 python -m poetry install
-
-python -m poetry run pip uninstall -y torch
-python -m poetry run pip install --no-cache-dir "torch>=2.0.0,<3"
 
 python -m poetry run pytest -m gpu pfhedge .
 
