@@ -355,9 +355,11 @@ def test_d1(
     volatility: float,
     device: str = "cpu",
 ):
-    with pytest.raises(
-        ValueError
-    ) if time_to_maturity < 0 or volatility < 0 else contextlib.nullcontext():
+    with (
+        pytest.raises(ValueError)
+        if time_to_maturity < 0 or volatility < 0
+        else contextlib.nullcontext()
+    ):
         result = d1(
             log_moneyness=torch.as_tensor([log_moneyness]).to(device),
             time_to_maturity=torch.as_tensor(time_to_maturity).to(device),
@@ -415,9 +417,11 @@ def test_d2(
     volatility: float,
     device: str = "cpu",
 ):
-    with pytest.raises(
-        ValueError
-    ) if time_to_maturity < 0 or volatility < 0 else contextlib.nullcontext():
+    with (
+        pytest.raises(ValueError)
+        if time_to_maturity < 0 or volatility < 0
+        else contextlib.nullcontext()
+    ):
         result = d2(
             log_moneyness=torch.as_tensor([log_moneyness]).to(device),
             time_to_maturity=torch.as_tensor(time_to_maturity).to(device),

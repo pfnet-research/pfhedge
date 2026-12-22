@@ -1,6 +1,7 @@
 from collections import OrderedDict
 from typing import Any
 from typing import Callable
+from typing import ClassVar
 from typing import Dict
 from typing import Iterator
 from typing import List
@@ -15,6 +16,7 @@ from pfhedge.instruments import Derivative
 
 class BlackScholesModuleFactory:
 
+    _instance: ClassVar["BlackScholesModuleFactory"]
     _modules: Dict[str, Type[Module]]
 
     # singleton
