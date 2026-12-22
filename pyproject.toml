@@ -13,8 +13,10 @@ tqdm = "^4.62.3"
 numpy = [{version = "^1.26", python = ">=3.9"}, {version = "<1.25", python = "=3.8"}]
 
 [tool.poetry.dev-dependencies]
-pytest = "^6.2.5"
-black = "21.9b0"
+# black 26 and pytest 9 need Python 3.10 or later; older interpreters keep
+# the previous tools until support for them is dropped.
+pytest = [{ version = "^9.0.3", python = ">=3.10" }, { version = "^6.2.5", python = "<3.10" }]
+black = { version = "26.10.1", python = ">=3.10" }
 isort = "5.9.3"
 pytest-cov = "^3.0.0"
 Sphinx = "^4.2.0"

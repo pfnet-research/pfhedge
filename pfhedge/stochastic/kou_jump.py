@@ -182,9 +182,7 @@ def generate_kou_jump(
     )
 
     prices = (
-        torch.exp(
-            (mu - jump_per_year * m) * t + returns.cumsum(1) - (sigma ** 2) * t / 2
-        )
+        torch.exp((mu - jump_per_year * m) * t + returns.cumsum(1) - (sigma**2) * t / 2)
         * init_value.view(-1, 1)
         * exp_jump_agg
     )

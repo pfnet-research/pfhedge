@@ -129,11 +129,7 @@ class BSEuropeanOption(BSModuleMixin):
         Note:
             Parameters are not optional if the module has not accepted a derivative in its initialization.
         """
-        (
-            log_moneyness,
-            time_to_maturity,
-            volatility,
-        ) = acquire_params_from_derivative_1(
+        log_moneyness, time_to_maturity, volatility = acquire_params_from_derivative_1(
             self.derivative, log_moneyness, time_to_maturity, volatility
         )
         return bs_european_delta(
@@ -169,11 +165,7 @@ class BSEuropeanOption(BSModuleMixin):
         Note:
             args are not optional if it doesn't accept derivative in this initialization.
         """
-        (
-            log_moneyness,
-            time_to_maturity,
-            volatility,
-        ) = acquire_params_from_derivative_1(
+        log_moneyness, time_to_maturity, volatility = acquire_params_from_derivative_1(
             self.derivative, log_moneyness, time_to_maturity, volatility
         )
         return bs_european_gamma(
@@ -209,11 +201,7 @@ class BSEuropeanOption(BSModuleMixin):
         Note:
             args are not optional if it doesn't accept derivative in this initialization.
         """
-        (
-            log_moneyness,
-            time_to_maturity,
-            volatility,
-        ) = acquire_params_from_derivative_1(
+        log_moneyness, time_to_maturity, volatility = acquire_params_from_derivative_1(
             self.derivative, log_moneyness, time_to_maturity, volatility
         )
         return bs_european_vega(
@@ -252,11 +240,7 @@ class BSEuropeanOption(BSModuleMixin):
         Note:
             args are not optional if it doesn't accept derivative in this initialization.
         """
-        (
-            log_moneyness,
-            time_to_maturity,
-            volatility,
-        ) = acquire_params_from_derivative_1(
+        log_moneyness, time_to_maturity, volatility = acquire_params_from_derivative_1(
             self.derivative, log_moneyness, time_to_maturity, volatility
         )
         return bs_european_theta(
@@ -292,11 +276,7 @@ class BSEuropeanOption(BSModuleMixin):
         Note:
             args are not optional if it doesn't accept derivative in this initialization.
         """
-        (
-            log_moneyness,
-            time_to_maturity,
-            volatility,
-        ) = acquire_params_from_derivative_1(
+        log_moneyness, time_to_maturity, volatility = acquire_params_from_derivative_1(
             self.derivative, log_moneyness, time_to_maturity, volatility
         )
         return bs_european_price(
@@ -337,7 +317,7 @@ class BSEuropeanOption(BSModuleMixin):
             args are not optional if it doesn't accept derivative in this initialization.
             price seems optional in typing, but it isn't. It is set for the compatibility to the previous versions.
         """
-        (log_moneyness, time_to_maturity) = acquire_params_from_derivative_0(
+        log_moneyness, time_to_maturity = acquire_params_from_derivative_0(
             self.derivative, log_moneyness, time_to_maturity
         )
         if price is None:

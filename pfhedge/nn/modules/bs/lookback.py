@@ -161,17 +161,14 @@ class BSLookbackOption(BSModuleMixin):
         Note:
             Parameters are not optional if the module has not accepted a derivative in its initialization.
         """
-        (
-            log_moneyness,
-            max_log_moneyness,
-            time_to_maturity,
-            volatility,
-        ) = acquire_params_from_derivative_2(
-            self.derivative,
-            log_moneyness,
-            max_log_moneyness,
-            time_to_maturity,
-            volatility,
+        log_moneyness, max_log_moneyness, time_to_maturity, volatility = (
+            acquire_params_from_derivative_2(
+                self.derivative,
+                log_moneyness,
+                max_log_moneyness,
+                time_to_maturity,
+                volatility,
+            )
         )
         return bs_lookback_price(
             log_moneyness=log_moneyness,
@@ -214,17 +211,14 @@ class BSLookbackOption(BSModuleMixin):
         Note:
             Parameters are not optional if the module has not accepted a derivative in its initialization.
         """
-        (
-            log_moneyness,
-            max_log_moneyness,
-            time_to_maturity,
-            volatility,
-        ) = acquire_params_from_derivative_2(
-            self.derivative,
-            log_moneyness,
-            max_log_moneyness,
-            time_to_maturity,
-            volatility,
+        log_moneyness, max_log_moneyness, time_to_maturity, volatility = (
+            acquire_params_from_derivative_2(
+                self.derivative,
+                log_moneyness,
+                max_log_moneyness,
+                time_to_maturity,
+                volatility,
+            )
         )
         return super().delta(
             log_moneyness=log_moneyness,
@@ -266,17 +260,14 @@ class BSLookbackOption(BSModuleMixin):
         Note:
             Arguments are not optional if it doesn't accept derivative in this initialization.
         """
-        (
-            log_moneyness,
-            max_log_moneyness,
-            time_to_maturity,
-            volatility,
-        ) = acquire_params_from_derivative_2(
-            self.derivative,
-            log_moneyness,
-            max_log_moneyness,
-            time_to_maturity,
-            volatility,
+        log_moneyness, max_log_moneyness, time_to_maturity, volatility = (
+            acquire_params_from_derivative_2(
+                self.derivative,
+                log_moneyness,
+                max_log_moneyness,
+                time_to_maturity,
+                volatility,
+            )
         )
         return super().gamma(
             strike=self.strike,
@@ -317,17 +308,14 @@ class BSLookbackOption(BSModuleMixin):
         Note:
             - Arguments are not optional if it doesn't accept derivative in this initialization.
         """
-        (
-            log_moneyness,
-            max_log_moneyness,
-            time_to_maturity,
-            volatility,
-        ) = acquire_params_from_derivative_2(
-            self.derivative,
-            log_moneyness,
-            max_log_moneyness,
-            time_to_maturity,
-            volatility,
+        log_moneyness, max_log_moneyness, time_to_maturity, volatility = (
+            acquire_params_from_derivative_2(
+                self.derivative,
+                log_moneyness,
+                max_log_moneyness,
+                time_to_maturity,
+                volatility,
+            )
         )
         return super().vega(
             strike=self.strike,
@@ -369,17 +357,14 @@ class BSLookbackOption(BSModuleMixin):
             - Risk-free rate is set to zero.
             - Arguments are not optional if it doesn't accept derivative in this initialization.
         """
-        (
-            log_moneyness,
-            max_log_moneyness,
-            time_to_maturity,
-            volatility,
-        ) = acquire_params_from_derivative_2(
-            self.derivative,
-            log_moneyness,
-            max_log_moneyness,
-            time_to_maturity,
-            volatility,
+        log_moneyness, max_log_moneyness, time_to_maturity, volatility = (
+            acquire_params_from_derivative_2(
+                self.derivative,
+                log_moneyness,
+                max_log_moneyness,
+                time_to_maturity,
+                volatility,
+            )
         )
         return super().theta(
             strike=self.strike,
@@ -421,7 +406,7 @@ class BSLookbackOption(BSModuleMixin):
             - Arguments are not optional if it doesn't accept derivative in this initialization.
         """
         # price seems optional in typing, but it isn't. It is set for the compatibility to the previous versions.
-        (log_moneyness, time_to_maturity) = acquire_params_from_derivative_0(
+        log_moneyness, time_to_maturity = acquire_params_from_derivative_0(
             self.derivative, log_moneyness, time_to_maturity
         )
         if price is None:

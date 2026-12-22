@@ -47,7 +47,7 @@ format: format-black format-isort
 
 .PHONY: format-black
 format-black:
-	$(RUN) black --quiet .
+	$(RUN) black --quiet --skip-magic-trailing-comma .
 
 .PHONY: format-isort
 format-isort:
