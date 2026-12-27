@@ -2,7 +2,6 @@ name: CI
 
 env:
   PROJECT_NAME: pfhedge
-  PYTHON_VERSION: "3.9"
   # black 26 needs Python 3.10 or later, and pyproject-flake8 4.0.1 does not
   # run on Python 3.12, so the lint and format jobs use Python 3.11.
   LINT_PYTHON_VERSION: "3.11"
@@ -30,20 +29,8 @@ jobs:
 
     strategy:
       matrix:
-        python-version: ["3.8", "3.9", "3.10", "3.11", "3.12"]
-        torch-version: ["1.9.0", "1.13.1", "2.0.0", "2.4.0"]
-        # pytorch 1.9.0 does not support python 3.10, 3.11
-        exclude:
-          - python-version: "3.10"
-            torch-version: "1.9.0"
-          - python-version: "3.11"
-            torch-version: "1.9.0"
-          - python-version: "3.12"
-            torch-version: "1.9.0"
-          - python-version: "3.12"
-            torch-version: "1.13.1"
-          - python-version: "3.12"
-            torch-version: "2.0.0"
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+        torch-version: ["2.13.0", "2.14.1", "2.15.0", "2.16.0"]
 
     steps:
       - uses: actions/checkout@v2
@@ -70,7 +57,7 @@ jobs:
         uses: codecov/codecov-action@v4
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-        if: ${{ matrix.python-version == '3.9' && matrix.torch-version == '1.13.1' }}
+        if: ${{ matrix.python-version == '3.11' && matrix.torch-version == '2.13.0' }}
 
   lint:
     name: Lint (pysen)

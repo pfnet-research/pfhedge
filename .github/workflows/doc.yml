@@ -2,7 +2,7 @@ name: Doc
 
 env:
   PROJECT_NAME: pfhedge
-  PYTHON_VERSION: '3.9'
+  PYTHON_VERSION: '3.13'
 
 on:
   push:
@@ -33,7 +33,7 @@ jobs:
       with:
         python-version: ${{ env.PYTHON_VERSION }}
 
-    - run: pip install poetry && poetry install
+    - run: pip install poetry && poetry install --only main,docs
 
     - run: cd docs && make html
 

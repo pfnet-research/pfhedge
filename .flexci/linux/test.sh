@@ -9,24 +9,19 @@ export PYENV_ROOT=/opt/pyenv
 export PATH="${PYENV_ROOT}/shims:${PYENV_ROOT}/bin:${PATH}"
 
 # Install Python.
-python_version=${python_version:-3.9.7}
+python_version=${python_version:-3.11.14}
 echo "python ${python_version}"
 pyenv install ${python_version}
 pyenv global ${python_version}
 eval "$(pyenv init --path)"
 
-# Let pip select a Poetry version compatible with the test interpreter.
-python -m pip install poetry
+# Use CUDA 12 wheels for the GPU runners, including the minimum torch version.
+python -m pip install pytest pytest-cov scipy
+python -m pip install --index-url https://download.pytorch.org/whl/cu126 torch==2.13.0
+python -m pip install .
+python -m pytest -m gpu pfhedge .
 
-# PyTorch 2.11 switched the Linux PyPI wheels to CUDA 13.
-python -m poetry add --lock "torch>=2.0.0,<2.11"
-python -m poetry install
-
-python -m poetry run pytest -m gpu pfhedge .
-
-python -m poetry run pip uninstall -y torch
-python -m poetry run pip install --no-cache-dir "torch<2.0.0"
-
-python -m poetry run pytest -m gpu --cov-report=html --cov pfhedge .
+python -m pip install --index-url https://download.pytorch.org/whl/cu126 torch==2.14.1
+python -m pytest -m gpu --cov-report=html --cov pfhedge .
 
 mv htmlcov /output/htmlcov

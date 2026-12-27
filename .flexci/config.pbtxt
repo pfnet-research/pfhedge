@@ -1,36 +1,4 @@
 configs {
-  key: "pfhedge.python39-linux"
-  value {
-    requirement {
-      cpu: 2
-      gpu: 1
-      memory: 30
-      disk: 10
-    }
-    time_limit: {
-      seconds: 1200
-    }
-    command: "bash .flexci/linux/script.sh python39"
-  }
-}
-
-configs {
-  key: "pfhedge.python310-linux"
-  value {
-    requirement {
-      cpu: 2
-      gpu: 1
-      memory: 30
-      disk: 10
-    }
-    time_limit: {
-      seconds: 1200
-    }
-    command: "bash .flexci/linux/script.sh python310"
-  }
-}
-
-configs {
   key: "pfhedge.python311-linux"
   value {
     requirement {
@@ -43,5 +11,37 @@ configs {
       seconds: 1200
     }
     command: "bash .flexci/linux/script.sh python311"
+  }
+}
+
+configs {
+  key: "pfhedge.python312-linux"
+  value {
+    requirement {
+      cpu: 2
+      gpu: 1
+      memory: 30
+      disk: 10
+    }
+    time_limit: {
+      seconds: 1200
+    }
+    command: "bash .flexci/linux/script.sh python312"
+  }
+}
+
+configs {
+  key: "pfhedge.python313-linux"
+  value {
+    requirement {
+      cpu: 2
+      gpu: 1
+      memory: 30
+      disk: 10
+    }
+    time_limit: {
+      seconds: 1200
+    }
+    command: "bash .flexci/linux/script.sh python313"
   }
 }
