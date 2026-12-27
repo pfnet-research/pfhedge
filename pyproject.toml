@@ -13,6 +13,11 @@ tqdm = "^4.62.3"
 numpy = [{version = "^1.26", python = ">=3.9"}, {version = "<1.25", python = "=3.8"}]
 
 [tool.poetry.dev-dependencies]
+# Resolve patched transitive dependencies where supported, keeping older
+# Python environments installable. These constraints are development-only.
+filelock = [{version = ">=4.3", python = ">=3.11"}, {version = "*", python = "<3.11"}]
+tornado = [{version = ">=6.6.1", python = ">=3.11"}, {version = "*", python = "<3.11"}]
+soupsieve = [{version = ">=4", python = ">=3.11.5"}, {version = "*", python = "<3.11.5"}]
 # black 26 and pytest 9 need Python 3.10 or later; older interpreters keep
 # the previous tools until support for them is dropped.
 pytest = [{ version = "^9.0.3", python = ">=3.10" }, { version = "^6.2.5", python = "<3.10" }]
