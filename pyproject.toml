@@ -7,43 +7,31 @@ license = "MIT"
 repository = "https://github.com/pfnet-research/pfhedge"
 
 [tool.poetry.dependencies]
-python = "^3.8.1"
-torch = ">=1.9.0,<3.0.0"
+python = "^3.11"
+torch = ">=2.13,<3"
 tqdm = "^4.62.3"
-numpy = [{version = "^1.26", python = ">=3.9"}, {version = "<1.25", python = "=3.8"}]
+numpy = ">=1.26,<3"
 
-[tool.poetry.dev-dependencies]
-# Resolve patched transitive dependencies where supported, keeping older
-# Python environments installable. These constraints are development-only.
-filelock = [{version = ">=4.3", python = ">=3.11"}, {version = "*", python = "<3.11"}]
-tornado = [{version = ">=6.6.1", python = ">=3.11"}, {version = "*", python = "<3.11"}]
-soupsieve = [{version = ">=4", python = ">=3.11.5"}, {version = "*", python = "<3.11.5"}]
-# black 26 and pytest 9 need Python 3.10 or later; older interpreters keep
-# the previous tools until support for them is dropped.
-pytest = [{ version = "^9.0.3", python = ">=3.10" }, { version = "^6.2.5", python = "<3.10" }]
-black = { version = "26.10.1", python = ">=3.10" }
+[tool.poetry.group.dev.dependencies]
+pytest = "^9.0.3"
+black = "26.10.1"
 isort = "5.9.3"
 pytest-cov = "^3.0.0"
-Sphinx = "^4.2.0"
-sphinx-autobuild = "^2021.3.14"
-sphinx-copybutton = "^0.4.0"
-# Keep Sphinx 4-compatible extensions for the current Furo theme.
-sphinxcontrib-applehelp = "<1.0.8"
-sphinxcontrib-devhelp = "<1.0.6"
-sphinxcontrib-htmlhelp = "<2.0.5"
-sphinxcontrib-jsmath = "<2"
-sphinxcontrib-qthelp = "<1.0.7"
-sphinxcontrib-serializinghtml = "<1.1.10"
-furo = "^2021.9.22"
-codecov = "^2.1.12"
-click = "8.0.4"
 flake8 = "4.0.1"
-scipy = [{ version = "^1.10.1", markers = "python_version < '3.9'" }, { version = "^1.12.0", markers = "python_version >= '3.9'" }]
+scipy = "^1.12.0"
 mypy = "^1.11.1"
 pyproject-flake8 = "4.0.1"
 
+# Sphinx 9.2 supports the patched docutils release and requires Python 3.13.
+[tool.poetry.group.docs.dependencies]
+sphinx = {version = "^9.2", python = ">=3.13"}
+docutils = {version = ">=0.23.1", python = ">=3.13"}
+sphinx-autobuild = {version = ">=2024.10.3", python = ">=3.13"}
+sphinx-copybutton = {version = "^0.5.2", python = ">=3.13"}
+furo = {version = ">=2025.12.19", python = ">=3.13"}
+
 [build-system]
-requires = ["poetry-core>=1.0.0"]
+requires = ["poetry-core>=1.2.0"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.pytest.ini_options]

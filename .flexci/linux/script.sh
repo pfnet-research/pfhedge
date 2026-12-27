@@ -1,6 +1,6 @@
 #!/bin/bash
 # script.sh is a script to run Docker for testing.  This is called by CI like
-# "bash .flexci/linux/script.sh python39".
+# "bash .flexci/linux/script.sh python311".
 #
 # Environment variables:
 # - DRYRUN ... Set DRYRUN=1 for local testing.  This disables destructive
@@ -13,10 +13,9 @@ set -eu
 #PFHEDGE_FLEXCI_GCS_BUCKET=${PFHEDGE_FLEXCI_GCS_BUCKET:-pfhedge-artifacts-pfn-public-ci}
 
 declare -A python_versions=(
-  ["python38"]="3.8.12"
-  ["python39"]="3.9.7"
-  ["python310"]="3.10.4"
-  ["python311"]="3.11.5"
+  ["python311"]="3.11.14"
+  ["python312"]="3.12.12"
+  ["python313"]="3.13.11"
 )
 
 ################################################################################

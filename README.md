@@ -6,7 +6,7 @@
 [![codecov](https://codecov.io/gh/pfnet-research/pfhedge/branch/main/graph/badge.svg?token=GpXV1ldVCN)](https://codecov.io/gh/pfnet-research/pfhedge)
 [![downloads](https://img.shields.io/pypi/dm/pfhedge)](https://pypi.org/project/pfhedge)
 [![code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-![pytorch](https://img.shields.io/badge/torch-1.9.0--%20%7C%202.0.0---red)
+![pytorch](https://img.shields.io/badge/torch-2.13%2B-red)
 
 **PFHedge** is a [PyTorch](https://pytorch.org/)-based framework for [Deep Hedging][deep-hedging-arxiv].
 
@@ -63,8 +63,24 @@ We hope PFHedge accelerates the research and development of Deep Hedging.
 ## Install
 
 ```sh
-pip install pfhedge
+python -m pip install pfhedge
 ```
+
+PFHedge 0.24 and later require Python 3.11+ and PyTorch 2.13+ (below 3).
+Building the documentation requires Python 3.13+.
+
+For an existing Python 3.8.1–3.10 or older PyTorch environment, use
+[PFHedge 0.23.1](https://pypi.org/project/pfhedge/0.23.1/).
+Pin both packages to keep your installed PyTorch build, including its CUDA variant:
+
+```sh
+torch_version=$(python -c 'from importlib.metadata import version; print(version("torch"))') &&
+    python -m pip install "pfhedge==0.23.1" "torch==$torch_version"
+```
+
+This requires an existing compatible PyTorch installation (1.9 or later, below 3).
+Older dependencies may have known vulnerabilities. Use an isolated environment
+for reproducibility and avoid loading untrusted checkpoints.
 
 ## How to Use
 
