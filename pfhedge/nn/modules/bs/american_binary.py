@@ -144,17 +144,14 @@ class BSAmericanBinaryOption(BSModuleMixin):
         # This formula is derived using the results in Section 7.3.3 of Shreve's book.
         # Price is I_2 - I_4 where the interval of integration is [k --> -inf, b].
         # By this substitution we get N([log(S(0) / K) + ...] / sigma T) --> 1.
-        (
-            log_moneyness,
-            max_log_moneyness,
-            time_to_maturity,
-            volatility,
-        ) = acquire_params_from_derivative_2(
-            self.derivative,
-            log_moneyness,
-            max_log_moneyness,
-            time_to_maturity,
-            volatility,
+        log_moneyness, max_log_moneyness, time_to_maturity, volatility = (
+            acquire_params_from_derivative_2(
+                self.derivative,
+                log_moneyness,
+                max_log_moneyness,
+                time_to_maturity,
+                volatility,
+            )
         )
         return bs_american_binary_price(
             log_moneyness=log_moneyness,
@@ -192,17 +189,14 @@ class BSAmericanBinaryOption(BSModuleMixin):
         Note:
             Parameters are not optional if the module has not accepted a derivative in its initialization.
         """
-        (
-            log_moneyness,
-            max_log_moneyness,
-            time_to_maturity,
-            volatility,
-        ) = acquire_params_from_derivative_2(
-            self.derivative,
-            log_moneyness,
-            max_log_moneyness,
-            time_to_maturity,
-            volatility,
+        log_moneyness, max_log_moneyness, time_to_maturity, volatility = (
+            acquire_params_from_derivative_2(
+                self.derivative,
+                log_moneyness,
+                max_log_moneyness,
+                time_to_maturity,
+                volatility,
+            )
         )
         return bs_american_binary_delta(
             log_moneyness=log_moneyness,
@@ -242,17 +236,14 @@ class BSAmericanBinaryOption(BSModuleMixin):
         Note:
             args are not optional if it doesn't accept derivative in this initialization.
         """
-        (
-            log_moneyness,
-            max_log_moneyness,
-            time_to_maturity,
-            volatility,
-        ) = acquire_params_from_derivative_2(
-            self.derivative,
-            log_moneyness,
-            max_log_moneyness,
-            time_to_maturity,
-            volatility,
+        log_moneyness, max_log_moneyness, time_to_maturity, volatility = (
+            acquire_params_from_derivative_2(
+                self.derivative,
+                log_moneyness,
+                max_log_moneyness,
+                time_to_maturity,
+                volatility,
+            )
         )
         return super().gamma(
             log_moneyness=log_moneyness,
@@ -292,17 +283,14 @@ class BSAmericanBinaryOption(BSModuleMixin):
         Note:
             args are not optional if it doesn't accept derivative in this initialization.
         """
-        (
-            log_moneyness,
-            max_log_moneyness,
-            time_to_maturity,
-            volatility,
-        ) = acquire_params_from_derivative_2(
-            self.derivative,
-            log_moneyness,
-            max_log_moneyness,
-            time_to_maturity,
-            volatility,
+        log_moneyness, max_log_moneyness, time_to_maturity, volatility = (
+            acquire_params_from_derivative_2(
+                self.derivative,
+                log_moneyness,
+                max_log_moneyness,
+                time_to_maturity,
+                volatility,
+            )
         )
         return super().vega(
             log_moneyness=log_moneyness,
@@ -345,17 +333,14 @@ class BSAmericanBinaryOption(BSModuleMixin):
         Note:
             args are not optional if it doesn't accept derivative in this initialization.
         """
-        (
-            log_moneyness,
-            max_log_moneyness,
-            time_to_maturity,
-            volatility,
-        ) = acquire_params_from_derivative_2(
-            self.derivative,
-            log_moneyness,
-            max_log_moneyness,
-            time_to_maturity,
-            volatility,
+        log_moneyness, max_log_moneyness, time_to_maturity, volatility = (
+            acquire_params_from_derivative_2(
+                self.derivative,
+                log_moneyness,
+                max_log_moneyness,
+                time_to_maturity,
+                volatility,
+            )
         )
         return super().theta(
             log_moneyness=log_moneyness,
@@ -397,7 +382,7 @@ class BSAmericanBinaryOption(BSModuleMixin):
             args are not optional if it doesn't accept derivative in this initialization.
             price seems optional in typing, but it isn't. It is set for the compatibility to the previous versions.
         """
-        (log_moneyness, time_to_maturity) = acquire_params_from_derivative_0(
+        log_moneyness, time_to_maturity = acquire_params_from_derivative_0(
             self.derivative, log_moneyness, time_to_maturity
         )
         if price is None:

@@ -3,6 +3,9 @@ name: CI
 env:
   PROJECT_NAME: pfhedge
   PYTHON_VERSION: "3.9"
+  # black 26 needs Python 3.10 or later, and pyproject-flake8 4.0.1 does not
+  # run on Python 3.12, so the lint and format jobs use Python 3.11.
+  LINT_PYTHON_VERSION: "3.11"
 
 on:
   push:
@@ -81,7 +84,7 @@ jobs:
 
       - uses: actions/setup-python@v7
         with:
-          python-version: ${{ env.PYTHON_VERSION }}
+          python-version: ${{ env.LINT_PYTHON_VERSION }}
 
       - run: pip install poetry && poetry install
 
@@ -101,7 +104,7 @@ jobs:
 
       - uses: actions/setup-python@v7
         with:
-          python-version: ${{ env.PYTHON_VERSION }}
+          python-version: ${{ env.LINT_PYTHON_VERSION }}
 
       - run: pip install poetry && poetry install
 

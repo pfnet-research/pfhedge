@@ -1,5 +1,6 @@
 from collections import OrderedDict
 from typing import Any
+from typing import ClassVar
 from typing import Dict
 from typing import Iterator
 from typing import Tuple
@@ -11,6 +12,7 @@ from ._base import Feature
 
 class FeatureFactory:
 
+    _instance: ClassVar["FeatureFactory"]
     _features: Dict[str, Type[Feature]]
 
     # singleton

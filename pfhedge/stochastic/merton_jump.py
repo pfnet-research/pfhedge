@@ -107,8 +107,8 @@ def generate_merton_jump(
     drift = (
         (
             mu
-            - (sigma ** 2) / 2
-            - jump_per_year * (math.exp(jump_mean + jump_std ** 2 / 2) - 1)
+            - (sigma**2) / 2
+            - jump_per_year * (math.exp(jump_mean + jump_std**2 / 2) - 1)
         )
         * dt
         * torch.arange(n_steps).to(randn)

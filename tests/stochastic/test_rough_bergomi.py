@@ -76,7 +76,7 @@ def test_generate_rough_bergomi(device: str = "cpu") -> None:
         P = np.maximum(P, np.maximum(w * (F - K), 0))
 
         def error(s):
-            return bs(F, K, s ** 2 * t, o) - P
+            return bs(F, K, s**2 * t, o) - P
 
         s = brentq(error, 1e-9, 1e9)
         return s
@@ -89,7 +89,7 @@ def test_generate_rough_bergomi(device: str = "cpu") -> None:
         alpha=-0.43,
         rho=-0.9,
         eta=1.9,
-        xi=0.235 ** 2,
+        xi=0.235**2,
         dt=1 / 100,
         dtype=torch.float64,
         device=torch.device(device),
