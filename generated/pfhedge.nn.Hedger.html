@@ -344,7 +344,7 @@ Deep hedging. Quantitative Finance, 19(8), pp.1271-1291.
 <dl class="field-list simple">
 <dt class="field-odd">Parameters</dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>model</strong> (<a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module" title="(in PyTorch v2.15)"><em>torch.nn.Module</em></a>) – Hedging model to compute the hedge ratio at the
+<li><p><strong>model</strong> (<a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module" title="(in PyTorch v2.16)"><em>torch.nn.Module</em></a>) – Hedging model to compute the hedge ratio at the
 next time step from the input features at the current time step.
 The input and output shapes should be <span class="math notranslate nohighlight">\((N, F)\)</span> and
 <span class="math notranslate nohighlight">\((N, H)\)</span> respectively, where
@@ -587,7 +587,7 @@ calculation to on or off.</p></li>
 </pre></div>
 </div>
 <p>One can use PyTorch built-in loss functions,
-such as the mean squared loss <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.MSELoss.html#torch.nn.MSELoss" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.MSELoss</span></code></a>, as criteria.
+such as the mean squared loss <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.MSELoss.html#torch.nn.MSELoss" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.MSELoss</span></code></a>, as criteria.
 Then the criterion measures the loss between the hedging portfolio
 (cf. <a class="reference internal" href="#pfhedge.nn.Hedger.compute_portfolio" title="pfhedge.nn.Hedger.compute_portfolio"><code class="xref py py-meth docutils literal notranslate"><span class="pre">compute_portfolio()</span></code></a>) as <code class="docutils literal notranslate"><span class="pre">input</span></code> and
 the payoff of the derivative as <code class="docutils literal notranslate"><span class="pre">target</span></code>.</p>
@@ -617,7 +617,7 @@ terminal portfolio value after hedging a derivative.</p>
 If <code class="docutils literal notranslate"><span class="pre">None</span></code> (default), use <code class="docutils literal notranslate"><span class="pre">[derivative.underlier]</span></code>.</p></li>
 <li><p><strong>n_paths</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>default=1000</em>) – The number of simulated price paths of the
 underlying instrument.</p></li>
-<li><p><strong>init_state</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><em>torch.Tensor</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>]</em><em>, </em><em>optional</em>) – The initial state of
+<li><p><strong>init_state</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.16)"><em>torch.Tensor</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>]</em><em>, </em><em>optional</em>) – The initial state of
 the underlying instrument of the derivative.
 If <code class="docutils literal notranslate"><span class="pre">None</span></code> (default), it uses the default value.</p></li>
 </ul>
@@ -702,9 +702,9 @@ If <code class="docutils literal notranslate"><span class="pre">None</span></cod
 underlying instrument.</p></li>
 <li><p><strong>n_times</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><em>default=1</em>) – If <code class="docutils literal notranslate"><span class="pre">n_times</span> <span class="pre">&gt;</span> <span class="pre">1</span></code>, returns the ensemble mean of
 the losses computed through multiple simulations.</p></li>
-<li><p><strong>optimizer</strong> (<a class="reference external" href="https://docs.pytorch.org/docs/stable/optim.html#torch.optim.Optimizer" title="(in PyTorch v2.15)"><em>torch.optim.Optimizer</em></a><em>, </em><em>default=Adam</em>) – The optimizer algorithm
+<li><p><strong>optimizer</strong> (<a class="reference external" href="https://docs.pytorch.org/docs/stable/optim.html#torch.optim.Optimizer" title="(in PyTorch v2.16)"><em>torch.optim.Optimizer</em></a><em>, </em><em>default=Adam</em>) – The optimizer algorithm
 to use.  It can be an instance or a class of
-<a class="reference external" href="https://docs.pytorch.org/docs/stable/optim.html#torch.optim.Optimizer" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.optim.Optimizer</span></code></a>.</p></li>
+<a class="reference external" href="https://docs.pytorch.org/docs/stable/optim.html#torch.optim.Optimizer" title="(in PyTorch v2.16)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.optim.Optimizer</span></code></a>.</p></li>
 <li><p><strong>init_state</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>, </em><em>optional</em>) – The initial price of the underlying
 instrument of the derivative.
 If <code class="docutils literal notranslate"><span class="pre">None</span></code> (default), sensible default value is used.</p></li>

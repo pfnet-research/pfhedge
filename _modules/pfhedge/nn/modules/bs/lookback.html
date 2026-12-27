@@ -490,17 +490,14 @@
 <span class="sd">        Note:</span>
 <span class="sd">            Parameters are not optional if the module has not accepted a derivative in its initialization.</span>
 <span class="sd">        """</span>
-        <span class="p">(</span>
-            <span class="n">log_moneyness</span><span class="p">,</span>
-            <span class="n">max_log_moneyness</span><span class="p">,</span>
-            <span class="n">time_to_maturity</span><span class="p">,</span>
-            <span class="n">volatility</span><span class="p">,</span>
-        <span class="p">)</span> <span class="o">=</span> <span class="n">acquire_params_from_derivative_2</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">derivative</span><span class="p">,</span>
-            <span class="n">log_moneyness</span><span class="p">,</span>
-            <span class="n">max_log_moneyness</span><span class="p">,</span>
-            <span class="n">time_to_maturity</span><span class="p">,</span>
-            <span class="n">volatility</span><span class="p">,</span>
+        <span class="n">log_moneyness</span><span class="p">,</span> <span class="n">max_log_moneyness</span><span class="p">,</span> <span class="n">time_to_maturity</span><span class="p">,</span> <span class="n">volatility</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">acquire_params_from_derivative_2</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">derivative</span><span class="p">,</span>
+                <span class="n">log_moneyness</span><span class="p">,</span>
+                <span class="n">max_log_moneyness</span><span class="p">,</span>
+                <span class="n">time_to_maturity</span><span class="p">,</span>
+                <span class="n">volatility</span><span class="p">,</span>
+            <span class="p">)</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="n">bs_lookback_price</span><span class="p">(</span>
             <span class="n">log_moneyness</span><span class="o">=</span><span class="n">log_moneyness</span><span class="p">,</span>
@@ -543,17 +540,14 @@
 <span class="sd">        Note:</span>
 <span class="sd">            Parameters are not optional if the module has not accepted a derivative in its initialization.</span>
 <span class="sd">        """</span>
-        <span class="p">(</span>
-            <span class="n">log_moneyness</span><span class="p">,</span>
-            <span class="n">max_log_moneyness</span><span class="p">,</span>
-            <span class="n">time_to_maturity</span><span class="p">,</span>
-            <span class="n">volatility</span><span class="p">,</span>
-        <span class="p">)</span> <span class="o">=</span> <span class="n">acquire_params_from_derivative_2</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">derivative</span><span class="p">,</span>
-            <span class="n">log_moneyness</span><span class="p">,</span>
-            <span class="n">max_log_moneyness</span><span class="p">,</span>
-            <span class="n">time_to_maturity</span><span class="p">,</span>
-            <span class="n">volatility</span><span class="p">,</span>
+        <span class="n">log_moneyness</span><span class="p">,</span> <span class="n">max_log_moneyness</span><span class="p">,</span> <span class="n">time_to_maturity</span><span class="p">,</span> <span class="n">volatility</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">acquire_params_from_derivative_2</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">derivative</span><span class="p">,</span>
+                <span class="n">log_moneyness</span><span class="p">,</span>
+                <span class="n">max_log_moneyness</span><span class="p">,</span>
+                <span class="n">time_to_maturity</span><span class="p">,</span>
+                <span class="n">volatility</span><span class="p">,</span>
+            <span class="p">)</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">delta</span><span class="p">(</span>
             <span class="n">log_moneyness</span><span class="o">=</span><span class="n">log_moneyness</span><span class="p">,</span>
@@ -595,17 +589,14 @@
 <span class="sd">        Note:</span>
 <span class="sd">            Arguments are not optional if it doesn't accept derivative in this initialization.</span>
 <span class="sd">        """</span>
-        <span class="p">(</span>
-            <span class="n">log_moneyness</span><span class="p">,</span>
-            <span class="n">max_log_moneyness</span><span class="p">,</span>
-            <span class="n">time_to_maturity</span><span class="p">,</span>
-            <span class="n">volatility</span><span class="p">,</span>
-        <span class="p">)</span> <span class="o">=</span> <span class="n">acquire_params_from_derivative_2</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">derivative</span><span class="p">,</span>
-            <span class="n">log_moneyness</span><span class="p">,</span>
-            <span class="n">max_log_moneyness</span><span class="p">,</span>
-            <span class="n">time_to_maturity</span><span class="p">,</span>
-            <span class="n">volatility</span><span class="p">,</span>
+        <span class="n">log_moneyness</span><span class="p">,</span> <span class="n">max_log_moneyness</span><span class="p">,</span> <span class="n">time_to_maturity</span><span class="p">,</span> <span class="n">volatility</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">acquire_params_from_derivative_2</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">derivative</span><span class="p">,</span>
+                <span class="n">log_moneyness</span><span class="p">,</span>
+                <span class="n">max_log_moneyness</span><span class="p">,</span>
+                <span class="n">time_to_maturity</span><span class="p">,</span>
+                <span class="n">volatility</span><span class="p">,</span>
+            <span class="p">)</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span>
             <span class="n">strike</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">strike</span><span class="p">,</span>
@@ -646,17 +637,14 @@
 <span class="sd">        Note:</span>
 <span class="sd">            - Arguments are not optional if it doesn't accept derivative in this initialization.</span>
 <span class="sd">        """</span>
-        <span class="p">(</span>
-            <span class="n">log_moneyness</span><span class="p">,</span>
-            <span class="n">max_log_moneyness</span><span class="p">,</span>
-            <span class="n">time_to_maturity</span><span class="p">,</span>
-            <span class="n">volatility</span><span class="p">,</span>
-        <span class="p">)</span> <span class="o">=</span> <span class="n">acquire_params_from_derivative_2</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">derivative</span><span class="p">,</span>
-            <span class="n">log_moneyness</span><span class="p">,</span>
-            <span class="n">max_log_moneyness</span><span class="p">,</span>
-            <span class="n">time_to_maturity</span><span class="p">,</span>
-            <span class="n">volatility</span><span class="p">,</span>
+        <span class="n">log_moneyness</span><span class="p">,</span> <span class="n">max_log_moneyness</span><span class="p">,</span> <span class="n">time_to_maturity</span><span class="p">,</span> <span class="n">volatility</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">acquire_params_from_derivative_2</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">derivative</span><span class="p">,</span>
+                <span class="n">log_moneyness</span><span class="p">,</span>
+                <span class="n">max_log_moneyness</span><span class="p">,</span>
+                <span class="n">time_to_maturity</span><span class="p">,</span>
+                <span class="n">volatility</span><span class="p">,</span>
+            <span class="p">)</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">vega</span><span class="p">(</span>
             <span class="n">strike</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">strike</span><span class="p">,</span>
@@ -698,17 +686,14 @@
 <span class="sd">            - Risk-free rate is set to zero.</span>
 <span class="sd">            - Arguments are not optional if it doesn't accept derivative in this initialization.</span>
 <span class="sd">        """</span>
-        <span class="p">(</span>
-            <span class="n">log_moneyness</span><span class="p">,</span>
-            <span class="n">max_log_moneyness</span><span class="p">,</span>
-            <span class="n">time_to_maturity</span><span class="p">,</span>
-            <span class="n">volatility</span><span class="p">,</span>
-        <span class="p">)</span> <span class="o">=</span> <span class="n">acquire_params_from_derivative_2</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">derivative</span><span class="p">,</span>
-            <span class="n">log_moneyness</span><span class="p">,</span>
-            <span class="n">max_log_moneyness</span><span class="p">,</span>
-            <span class="n">time_to_maturity</span><span class="p">,</span>
-            <span class="n">volatility</span><span class="p">,</span>
+        <span class="n">log_moneyness</span><span class="p">,</span> <span class="n">max_log_moneyness</span><span class="p">,</span> <span class="n">time_to_maturity</span><span class="p">,</span> <span class="n">volatility</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">acquire_params_from_derivative_2</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">derivative</span><span class="p">,</span>
+                <span class="n">log_moneyness</span><span class="p">,</span>
+                <span class="n">max_log_moneyness</span><span class="p">,</span>
+                <span class="n">time_to_maturity</span><span class="p">,</span>
+                <span class="n">volatility</span><span class="p">,</span>
+            <span class="p">)</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">theta</span><span class="p">(</span>
             <span class="n">strike</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">strike</span><span class="p">,</span>
@@ -750,7 +735,7 @@
 <span class="sd">            - Arguments are not optional if it doesn't accept derivative in this initialization.</span>
 <span class="sd">        """</span>
         <span class="c1"># price seems optional in typing, but it isn't. It is set for the compatibility to the previous versions.</span>
-        <span class="p">(</span><span class="n">log_moneyness</span><span class="p">,</span> <span class="n">time_to_maturity</span><span class="p">)</span> <span class="o">=</span> <span class="n">acquire_params_from_derivative_0</span><span class="p">(</span>
+        <span class="n">log_moneyness</span><span class="p">,</span> <span class="n">time_to_maturity</span> <span class="o">=</span> <span class="n">acquire_params_from_derivative_0</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">derivative</span><span class="p">,</span> <span class="n">log_moneyness</span><span class="p">,</span> <span class="n">time_to_maturity</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">price</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
