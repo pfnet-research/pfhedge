@@ -1,5 +1,7 @@
 from abc import abstractmethod
 from collections import OrderedDict
+from math import ceil
+from math import isclose
 from typing import Any
 from typing import Dict
 from typing import Iterator
@@ -19,6 +21,15 @@ from pfhedge._utils.typing import TensorOrScalar
 from ..base import BaseInstrument
 
 T = TypeVar("T", bound="BasePrimary")
+
+
+def _n_steps(time_horizon: float, dt: float) -> int:
+    """Return the number of simulation steps avoiding floating-point ceil drift."""
+    ratio = time_horizon / dt
+    rounded = round(ratio)
+    if isclose(ratio, rounded, rel_tol=1e-12, abs_tol=0.0):
+        return rounded + 1
+    return ceil(ratio) + 1
 
 
 class BasePrimary(BaseInstrument):
