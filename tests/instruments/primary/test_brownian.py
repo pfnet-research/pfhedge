@@ -205,6 +205,34 @@ class TestBrownianStock:
         s.simulate(time_horizon=0.25, n_paths=10)
         assert s.spot.size() == torch.Size((10, 4))
 
+    @pytest.mark.parametrize(
+        "dt,time_horizon,expected_steps",
+        [
+            (1 / 365, 28 / 365, 29),
+            (1 / 365, 29 / 365, 30),
+            (1 / 365, 30 / 365, 31),
+            (0.01, 0.14, 15),
+            (1.0, 1.5, 3),
+            (1.0, 1.0 + 1e-9, 3),
+            (1.0, 1e-10, 2),
+        ],
+    )
+    def test_simulate_shape_floating_point_precision(
+        self, dt, time_horizon, expected_steps
+    ):
+        s = BrownianStock(dt=dt)
+        s.simulate(time_horizon=time_horizon, n_paths=2)
+        assert s.spot.size() == torch.Size((2, expected_steps))
+
+    def test_other_primary_instruments_floating_point_precision(self):
+        from pfhedge.instruments import CIRRate
+        from pfhedge.instruments import HestonStock
+
+        for cls in (HestonStock, CIRRate):
+            s = cls(dt=1 / 365)
+            s.simulate(time_horizon=29 / 365, n_paths=2)
+            assert s.spot.size() == torch.Size((2, 30))
+
     @pytest.mark.gpu
     def test_simulate_shape_gpu(self):
         self.test_simulate_shape(device="cuda")

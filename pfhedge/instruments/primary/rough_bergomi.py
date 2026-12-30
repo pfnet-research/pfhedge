@@ -1,4 +1,3 @@
-from math import ceil
 from typing import Optional
 from typing import Tuple
 
@@ -12,6 +11,7 @@ from pfhedge._utils.typing import TensorOrScalar
 from pfhedge.stochastic import generate_rough_bergomi
 
 from .base import BasePrimary
+from .base import _n_steps
 
 
 class RoughBergomiStock(BasePrimary):
@@ -129,7 +129,7 @@ class RoughBergomiStock(BasePrimary):
 
         output = generate_rough_bergomi(
             n_paths=n_paths,
-            n_steps=ceil(time_horizon / self.dt + 1),
+            n_steps=_n_steps(time_horizon, self.dt),
             init_state=init_state,
             alpha=self.alpha,
             rho=self.rho,
